@@ -11,8 +11,8 @@ const projects = [
     description: "Explorateur de pays interactif.",
     details:
       "Application web qui permet d'explorer les pays du monde : recherche, filtres et fiche détaillée pour chaque pays. Projet réalisé en équipe avec React.",
-    tags: ["React", "API","Équipe"],
-    image: "/src/components/Capture d'écran 2026-12-14 152752.png",
+    tags: ["React", "API", "Équipe"],
+    image: "/projects/odyssee.png",
     team: [
       ME,
       { name: "Serkan", github: "https://github.com/Serkaa0" },
@@ -30,7 +30,7 @@ const projects = [
     details:
       "Panel web pour créer, piloter et surveiller des serveurs Garry's Mod dans des conteneurs Docker, sur le modèle des hébergeurs de serveurs de jeu (MTXSERV, Pterodactyl). Projet d'équipe, v1.0.0 rendu le lundi 14 décembre 2026.",
     tags: ["React", "TypeScript", "Docker", "Équipe", "API"],
-    image: "/src/components/Capture d'écran 2026-12-17 182055.png",
+    image: "/projects/g-host.png",
     team: [
       ME,
       { name: "Serkan", github: "https://github.com/Serkaa0" },
@@ -88,7 +88,7 @@ function ProjectModal({ project, toggleId }) {
           ✕
         </label>
 
-               <div className="project-modal-media">
+        <div className="project-modal-media">
           {isInProgress ? (
             <span className="project-modal-hourglass" role="img" aria-label="Sablier">
               ⏳
@@ -102,7 +102,6 @@ function ProjectModal({ project, toggleId }) {
             )
           )}
         </div>
-
 
         <div className="project-modal-body">
           {isInProgress && (
