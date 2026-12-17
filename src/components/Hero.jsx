@@ -25,7 +25,7 @@ function Hero() {
             Voir mes projets
           </a>
         <a
-  href="/index.html"
+  href="/CV.html"
   target="_blank"
   rel="noreferrer"
   className="btn btn-outline"
