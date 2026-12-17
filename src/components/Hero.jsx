@@ -24,9 +24,15 @@ function Hero() {
           <a href="#projets" className="btn btn-primary">
             Voir mes projets
           </a>
-         <a href="/src/components/index.html" target="_blank" rel="noreferrer" className="btn btn-outline">
+        <a
+  href="/index.html"
+  target="_blank"
+  rel="noreferrer"
+  className="btn btn-outline"
+>
   Voir mon CV
 </a>
+
 
         </div>
 
