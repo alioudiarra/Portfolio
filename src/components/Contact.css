@@ -1,0 +1,79 @@
+.contact {
+  padding: 100px 0;
+  border-top: 1px solid var(--border-soft);
+  text-align: center;
+}
+
+.contact-heading {
+  font-size: clamp(1.5rem, 5vw, 2.2rem);
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+
+.contact-text {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin-bottom: 28px;
+}
+
+.contact-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.btn {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+button.btn-primary {
+  border: none;
+}
+
+.mail-wrapper {
+  position: relative;
+}
+
+.mail-menu {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-top: 8px;
+  min-width: 250px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  z-index: 5;
+}
+
+.mail-menu a,
+.mail-menu button {
+  background: none;
+  border: none;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.85rem;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.mail-menu a:hover,
+.mail-menu button:hover {
+  background: var(--bg);
+  color: var(--accent);
+}
+
+.mail-menu button {
+  border-top: 1px solid var(--border-soft);
+  border-radius: 0 0 6px 6px;
+  margin-top: 4px;
+}

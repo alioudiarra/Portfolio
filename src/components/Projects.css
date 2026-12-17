@@ -1,0 +1,341 @@
+.projects {
+  padding: 80px 0;
+  border-top: 1px solid var(--border-soft);
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 20px;
+}
+
+/* ---------- Conteneur : AUCUN transform ici ---------- */
+.project-card {
+  position: relative;
+  display: flex;
+}
+
+/* Case cachée mais accessible au clavier (Tab + Espace) */
+.project-toggle {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---------- Petite carte (dans la grille) ---------- */
+.project-open {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.25s, border-color 0.25s;
+}
+
+.project-open:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+}
+
+.project-toggle:focus-visible + .project-open {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.project-image {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--bg-card);
+  margin-bottom: 14px;
+}
+
+.project-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.project-open:hover .project-image img {
+  transform: scale(1.05);
+}
+
+.project-title {
+  font-size: 1.05rem;
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+
+.project-desc {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+  flex: 1;
+}
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin-bottom: 14px;
+}
+
+.project-tags li {
+  font-size: 0.75rem;
+  color: var(--accent);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 2px 8px;
+}
+
+.project-hint {
+  font-size: 0.8rem;
+  color: var(--accent);
+}
+
+/* ---------- Grande card (au centre de l'écran) ---------- */
+.project-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.project-toggle:checked ~ .project-modal {
+  display: flex;
+}
+
+.project-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  cursor: pointer;
+  animation: fade-in 0.25s ease;
+}
+
+.project-modal-card {
+  position: relative;
+  width: 100%;
+  max-width: 1060px;
+  max-height: 90vh;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  align-items: stretch;
+  border: 1px solid var(--accent);
+  border-radius: 14px;
+  background: linear-gradient(var(--bg-card), var(--bg-card)), #0d0d0d;
+  animation: grow-in 0.3s ease;
+}
+
+/* Image à gauche : remplit tout l'espace sans trou */
+.project-modal-media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.project-modal-hourglass {
+  font-size: clamp(4.5rem, 10vw, 7.5rem);
+  line-height: 1;
+}
+.project-modal-media img {
+  width: 100%;
+  height: 100%;
+  
+  display: block;
+}
+
+/* Texte à droite */
+.project-modal-body {
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+}
+
+.project-modal-title {
+  font-size: 1.8rem;
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+
+.project-modal-lead {
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+
+.project-details {
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+
+.project-subtitle {
+  margin: 4px 0 8px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.project-team {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin-bottom: 24px;
+}
+
+.project-team a {
+  display: inline-block;
+  padding: 4px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.project-team a:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.project-links {
+  display: flex;
+  gap: 16px;
+  margin-top: auto;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.project-links a {
+  border-bottom: 1px solid var(--border);
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.project-links a:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.project-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.project-close:hover {
+  background: var(--accent);
+}
+
+/* Bloque le scroll de la page quand une card est ouverte */
+body:has(.project-toggle:checked) {
+  overflow: hidden;
+}
+
+/* ---------- Mobile : image en haut, texte en dessous ---------- */
+@media (max-width: 720px) {
+  .project-modal-card {
+    grid-template-columns: 1fr;
+  }
+
+  .project-modal-media {
+    height: 220px;
+  }
+
+  .project-modal-body {
+    padding: 20px;
+  }
+}
+
+/* ---------- Animations ---------- */
+@keyframes grow-in {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.in-progress-section {
+  margin-top: 2.5rem;
+}
+
+.in-progress-heading {
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+}
+
+.folders-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.project-folder {
+  display: inline-flex;
+  flex-direction: column;
+  cursor: pointer;
+  min-width: 170px;
+}
+
+.folder-tab {
+  width: 64px;
+  height: 10px;
+  border-radius: 6px 6px 0 0;
+  background-color: #d97706;
+}
+
+.folder-body {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0 8px 8px 8px;
+  background-color: #fef3c7;
+  border: 1px solid #f59e0b;
+  color: #78350f;
+  font-weight: 600;
+}
+
+.project-status-badge {
+  display: inline-block;
+  margin-bottom: 0.5rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background-color: #fef3c7;
+  color: #92400e;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
